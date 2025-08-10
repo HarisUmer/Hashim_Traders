@@ -9,47 +9,23 @@
       "Battery backup and surge protection",
       "LCD display for system status"
     ],
-    "image": "/assets/products/apc-ups.svg"
+    "image": "/assets/products/APC_ups/IMG_2597.JPG"
   },
   {
     "id": 2,
-    "name": "Homage UPS",
-    "description": "High-quality Homage UPS systems providing reliable power backup solutions for residential and small business needs.",
+    "name": "China Imported UPS",
+    "description": "High-quality China Imported UPS systems providing reliable power backup solutions for residential and small business needs.",
     "features": [
       "Multiple charging modes",
       "Short circuit protection",
       "Overload protection",
       "LED indicators"
     ],
-    "image": "/assets/products/homage-ups.svg"
-  },
-  {
-    "id": 3,
-    "name": "Solarmax UPS",
-    "description": "Efficient Solarmax UPS systems designed for optimal performance and energy savings with solar compatibility.",
-    "features": [
-      "Solar charging capability",
-      "Fast charging technology",
-      "Low voltage protection",
-      "Intelligent battery management"
-    ],
-    "image": "/assets/products/solarmax-ups.svg"
-  },
-  {
-    "id": 4,
-    "name": "Inverex UPS",
-    "description": "Reliable Inverex UPS systems offering stable power backup with advanced protection features.",
-    "features": [
-      "Digital control system",
-      "Wide input voltage range",
-      "Comprehensive protection system",
-      "Energy-saving design"
-    ],
-    "image": "/assets/products/inverex-ups.svg"
+    "image": "/assets/products/China_ups/IMG_2612.JPEG.jpg"
   },
   {
     "id": 5,
-    "name": "Solar Inverters",
+    "name": "SolarMax Inverters",
     "description": "High-efficiency solar inverters for converting DC power from solar panels to AC power for home and business use.",
     "features": [
       "Maximum power point tracking",
@@ -57,18 +33,26 @@
       "Grid-tie and off-grid options",
       "Smart monitoring capabilities"
     ],
-    "image": "/assets/products/solar-inverter.svg"
+    "image": "/assets/products/inverters/IMG_1813.PNG"
   },
   {
     "id": 6,
     "name": "Lead-Acid & Lithium Batteries",
     "description": "Wide range of high-quality batteries including traditional lead-acid and modern lithium batteries for all power backup needs.",
     "features": [
-      "Long service life",
-      "Deep cycle capability",
-      "Maintenance-free options",
-      "Various capacity options"
+      "Japan and China imported lithium cells" ,
+      "LiFePO4 and Li-ion battery types",
+		"High safety and reliability standards",
+		"Customized battery packs tailored to individual needs" ,
+		"Suitable for various applications and specifications",
+		"Long service life",
+		"Maintenance-free options"
     ],
-    "image": "/assets/products/batteries.svg"
+    "image": "/assets/products/batteries/IMG_2605.JPG",
+    "additionalImages": [
+      "/assets/products/batteries/IMG_2604.JPG",
+      "/assets/products/batteries/IMG_2606.JPG",
+      "/assets/products/batteries/IMG_1817.PNG"
+    ]
   }
 ] 

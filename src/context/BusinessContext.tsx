@@ -1,41 +1,34 @@
-import React, { createContext, useState, useContext, ReactNode } from 'react';
+import React, { createContext, useContext, useState, ReactNode } from 'react';
 
-type BusinessType = 'hashim' | 'hybrid';
+type BusinessType = 'hashim';
 
-interface BusinessContextProps {
+interface BusinessContextType {
   activeBusiness: BusinessType;
   setActiveBusiness: (business: BusinessType) => void;
   isHashimTraders: boolean;
-  isHybridCare: boolean;
 }
 
-const BusinessContext = createContext<BusinessContextProps | undefined>(undefined);
+const BusinessContext = createContext<BusinessContextType | undefined>(undefined);
 
-interface BusinessProviderProps {
-  children: ReactNode;
-}
-
-export const BusinessProvider: React.FC<BusinessProviderProps> = ({ children }) => {
+export const BusinessProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [activeBusiness, setActiveBusiness] = useState<BusinessType>('hashim');
 
   const isHashimTraders = activeBusiness === 'hashim';
-  const isHybridCare = activeBusiness === 'hybrid';
+
+  const value: BusinessContextType = {
+    activeBusiness,
+    setActiveBusiness,
+    isHashimTraders
+  };
 
   return (
-    <BusinessContext.Provider
-      value={{
-        activeBusiness,
-        setActiveBusiness,
-        isHashimTraders,
-        isHybridCare
-      }}
-    >
+    <BusinessContext.Provider value={value}>
       {children}
     </BusinessContext.Provider>
   );
 };
 
-export const useBusiness = (): BusinessContextProps => {
+export const useBusiness = (): BusinessContextType => {
   const context = useContext(BusinessContext);
   if (context === undefined) {
     throw new Error('useBusiness must be used within a BusinessProvider');

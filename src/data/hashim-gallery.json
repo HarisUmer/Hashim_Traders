@@ -1,0 +1,45 @@
+[
+  {
+    "id": 1,
+    "image": "/assets/products/APC_ups/IMG_2597.JPG",
+    "title": " APC Imported UPS",
+    "description": "Premium imported UPS systems with reliable performance and advanced features for both home and office use."
+  },
+  {
+    "id": 2,
+    "image": "/assets/products/China_ups/IMG_2612.JPEG.jpg",
+    "title": "  China Imported UPS",
+    "description": "High-quality China Imported UPS systems providing reliable power backup solutions for residential and small business needs."
+  },
+  {
+    "id": 3,
+    "image":  "/assets/products/inverters/IMG_1813.PNG",
+    "title": "  SolarMax Inverters",
+    "description": "High-efficiency solar inverters for converting DC power from solar panels to AC power for home and business use."
+  },
+  {
+    "id": 4,
+    "image": "/assets/products/batteries/IMG_2605.JPG",
+    "title": "  Lead-Acid & Lithium Batteries",
+    "description": "Wide range of high-quality batteries including traditional lead-acid and modern lithium batteries for all power backup needs."
+  },
+  {
+    "id": 5,
+    "image": "/assets/products/batteries/IMG_2604.JPG",
+    "title": "  Lead-Acid & Lithium Batteries (Additional Image 1)",
+    "description": "Wide range of high-quality batteries including traditional lead-acid and modern lithium batteries for all power backup needs."
+  },
+  {
+    "id": 6,
+    "image": "/assets/products/batteries/IMG_2606.JPG",
+    "title": "  Lead-Acid & Lithium Batteries (Additional Image 2)",
+    "description": "Wide range of high-quality batteries including traditional lead-acid and modern lithium batteries for all power backup needs."
+  },
+  {
+    "id": 7,
+    "image": "/assets/products/batteries/IMG_1817.PNG",
+    "title": "  Lead-Acid & Lithium Batteries (Additional Image 3)",
+    "description": "Wide range of high-quality batteries including traditional lead-acid and modern lithium batteries for all power backup needs."
+  }
+
+]

@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
+import { BusinessProvider } from './context/BusinessContext';
 import App from './App';
 import './index.css';
 
@@ -13,7 +14,9 @@ if (!root) {
 createRoot(root).render(
   <StrictMode>
     <BrowserRouter>
-      <App />
+      <BusinessProvider>
+        <App />
+      </BusinessProvider>
     </BrowserRouter>
   </StrictMode>
 );

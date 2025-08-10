@@ -1,220 +1,156 @@
-import React, { useState, useEffect } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, X, ChevronDown } from 'lucide-react';
-import { motion } from 'framer-motion';
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Menu, X, Phone, MapPin } from 'lucide-react';
 import { useBusiness } from '../../context/BusinessContext';
+import { businesses } from '../../data/businesses';
 import hashimLogo from '../../assets/logo/HashimTraders_logo.png';
-import hybridLogo from '../../assets/logo/Hybrid_Logo.png';
-import BusinessSwitcher from './BusinessSwitcher';
 
-interface HeaderProps {
-  scrolled: boolean;
-}
-
-const Header: React.FC<HeaderProps> = ({ scrolled }) => {
+const Header: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isHomePage, setIsHomePage] = useState(false);
-  const location = useLocation();
-  const { isHashimTraders, isHybridCare } = useBusiness();
+  const { isHashimTraders } = useBusiness();
+  const business = businesses.hashim;
 
-  useEffect(() => {
-    setIsHomePage(location.pathname === '/');
-    // Close mobile menu on route change
-    setIsMenuOpen(false);
-  }, [location]);
-
-  // Always white background with shadow
-  const headerClass = `fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-white shadow-lg py-2`;
-
-  // Text color always dark for better contrast on white background
-  const linkClass = `text-lg font-medium transition-colors duration-300 text-gray-800 hover:text-primary-500`;
-
-  const activeClass = `${
-    isHashimTraders 
-      ? 'text-primary-600 border-b-2 border-primary-500'
-      : 'text-green-600 border-b-2 border-green-500'
-  }`;
-
-  const logoColor = isHashimTraders ? 'text-primary-600' : 'text-green-600';
-  const logo = isHashimTraders ? hashimLogo : hybridLogo;
-  const businessName = isHashimTraders ? 'Hashim Traders' : 'Hybrid Care';
-
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
-  };
+  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
 
   return (
-    <header className={headerClass}>
-      <div className="container mx-auto px-4 flex justify-between items-center">
-        <Link to="/" className="flex items-center space-x-2">
-          <img src={logo} alt={`${businessName} Logo`} className="h-10" />
-        </Link>
+    <header className="bg-white shadow-lg sticky top-0 z-50">
+      {/* Top Bar */}
+      <div className="bg-primary-900 text-white py-2">
+        <div className="container mx-auto px-4 flex justify-between items-center text-sm">
+          <div className="flex items-center space-x-4">
+            <div className="flex items-center space-x-2">
+              <Phone size={16} />
+              <span>{business.phone}</span>
+            </div>
+            <div className="flex items-center space-x-2">
+              <MapPin size={16} />
+              <span>Gujranwala, Pakistan</span>
+            </div>
+          </div>
+          <div className="hidden md:flex items-center space-x-4">
+            <span>Monday - Sunday: 9:30 AM - 8:00 PM</span>
+            <span>Friday: Closed</span>
+          </div>
+        </div>
+      </div>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center space-x-8">
-          <NavLink
-            to="/"
-            className={({ isActive }) =>
-              isActive ? `${linkClass} ${activeClass}` : linkClass
-            }
-          >
-            Home
-          </NavLink>
-          <NavLink
-            to="/about"
-            className={({ isActive }) =>
-              isActive ? `${linkClass} ${activeClass}` : linkClass
-            }
-          >
-            About
-          </NavLink>
-          <NavLink
-            to="/services"
-            className={({ isActive }) =>
-              isActive ? `${linkClass} ${activeClass}` : linkClass
-            }
-          >
-            Services
-          </NavLink>
-          <NavLink
-            to="/products"
-            className={({ isActive }) =>
-              isActive ? `${linkClass} ${activeClass}` : linkClass
-            }
-          >
-            Products
-          </NavLink>
-          <NavLink
-            to="/gallery"
-            className={({ isActive }) =>
-              isActive ? `${linkClass} ${activeClass}` : linkClass
-            }
-          >
-            Gallery
-          </NavLink>
-          <NavLink
-            to="/contact"
-            className={({ isActive }) =>
-              isActive ? `${linkClass} ${activeClass}` : linkClass
-            }
-          >
-            Contact
-          </NavLink>
-          <Link
-            to="/contact"
-            className="btn btn-primary"
-          >
-            Get a Quote
+      {/* Main Header */}
+      <div className="container mx-auto px-4 py-4">
+        <div className="flex justify-between items-center">
+          {/* Logo and Company Name */}
+          <Link to="/" className="flex items-center space-x-3">
+            <img src={hashimLogo} alt="Hashim Traders Logo" className="h-12" />
+            <div>
+              <h1 className="text-2xl font-bold text-primary-900">Hashim Traders</h1>
+              <p className="text-sm text-gray-600">Your Trusted Power Backup Solutions Provider</p>
+            </div>
           </Link>
-          <BusinessSwitcher />
-        </nav>
 
-        {/* Mobile Navigation Button */}
-        <div className="lg:hidden flex items-center space-x-4">
+          {/* Desktop Navigation */}
+          <nav className="hidden lg:flex items-center space-x-8">
+            <Link to="/" className="text-gray-700 hover:text-primary-600 font-medium transition-colors">
+              Home
+            </Link>
+            <Link to="/about" className="text-gray-700 hover:text-primary-600 font-medium transition-colors">
+              About Us
+            </Link>
+            <Link to="/services" className="text-gray-700 hover:text-primary-600 font-medium transition-colors">
+              Services
+            </Link>
+            <Link to="/products" className="text-gray-700 hover:text-primary-600 font-medium transition-colors">
+              Products
+            </Link>
+            <Link to="/gallery" className="text-gray-700 hover:text-primary-600 font-medium transition-colors">
+              Gallery
+            </Link>
+            <Link to="/contact" className="text-gray-700 hover:text-primary-600 font-medium transition-colors">
+              Contact
+            </Link>
+          </nav>
+
+          {/* CTA Button */}
+          <div className="hidden lg:block">
+            <a
+              href={`https://wa.me/92${businesses.hashim.phone.replace(/-/g, '')}?text=Hi! I would like to get a quote for your services.`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-primary-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-primary-700 transition-colors"
+            >
+              Get Quote
+            </a>
+          </div>
+
+          {/* Mobile Menu Button */}
           <button
-            className="text-gray-700 focus:outline-none"
             onClick={toggleMenu}
-            aria-label="Toggle menu"
+            className="lg:hidden p-2 text-gray-700 hover:text-primary-600"
           >
-            {isMenuOpen ? (
-              <X className="text-gray-800" size={30} />
-            ) : (
-              <Menu className="text-gray-800" size={30} />
-            )}
+            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Navigation Menu */}
+      {/* Mobile Navigation */}
       {isMenuOpen && (
-        <motion.div
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -10 }}
-          transition={{ duration: 0.3 }}
-          className="lg:hidden bg-white shadow-xl absolute top-full left-0 right-0 z-20"
-        >
+        <div className="lg:hidden bg-white border-t">
           <div className="container mx-auto px-4 py-4">
-            <div className="flex flex-col space-y-4">
-              <NavLink
+            <nav className="flex flex-col space-y-4">
+              <Link
                 to="/"
-                className={({ isActive }) =>
-                  isActive
-                    ? `text-primary-600 font-semibold border-l-4 border-primary-500 pl-2`
-                    : 'text-gray-800 hover:text-primary-500 pl-3'
-                }
+                className="text-gray-700 hover:text-primary-600 font-medium transition-colors"
                 onClick={() => setIsMenuOpen(false)}
               >
                 Home
-              </NavLink>
-              <NavLink
+              </Link>
+              <Link
                 to="/about"
-                className={({ isActive }) =>
-                  isActive
-                    ? 'text-primary-600 font-semibold border-l-4 border-primary-500 pl-2'
-                    : 'text-gray-800 hover:text-primary-500 pl-3'
-                }
+                className="text-gray-700 hover:text-primary-600 font-medium transition-colors"
                 onClick={() => setIsMenuOpen(false)}
               >
-                About
-              </NavLink>
-              <NavLink
+                About Us
+              </Link>
+              <Link
                 to="/services"
-                className={({ isActive }) =>
-                  isActive
-                    ? 'text-primary-600 font-semibold border-l-4 border-primary-500 pl-2'
-                    : 'text-gray-800 hover:text-primary-500 pl-3'
-                }
+                className="text-gray-700 hover:text-primary-600 font-medium transition-colors"
                 onClick={() => setIsMenuOpen(false)}
               >
                 Services
-              </NavLink>
-              <NavLink
+              </Link>
+              <Link
                 to="/products"
-                className={({ isActive }) =>
-                  isActive
-                    ? 'text-primary-600 font-semibold border-l-4 border-primary-500 pl-2'
-                    : 'text-gray-800 hover:text-primary-500 pl-3'
-                }
+                className="text-gray-700 hover:text-primary-600 font-medium transition-colors"
                 onClick={() => setIsMenuOpen(false)}
               >
                 Products
-              </NavLink>
-              <NavLink
+              </Link>
+              <Link
                 to="/gallery"
-                className={({ isActive }) =>
-                  isActive
-                    ? 'text-primary-600 font-semibold border-l-4 border-primary-500 pl-2'
-                    : 'text-gray-800 hover:text-primary-500 pl-3'
-                }
+                className="text-gray-700 hover:text-primary-600 font-medium transition-colors"
                 onClick={() => setIsMenuOpen(false)}
               >
                 Gallery
-              </NavLink>
-              <NavLink
+                </Link>
+              <Link
                 to="/contact"
-                className={({ isActive }) =>
-                  isActive
-                    ? 'text-primary-600 font-semibold border-l-4 border-primary-500 pl-2'
-                    : 'text-gray-800 hover:text-primary-500 pl-3'
-                }
+                className="text-gray-700 hover:text-primary-600 font-medium transition-colors"
                 onClick={() => setIsMenuOpen(false)}
               >
                 Contact
-              </NavLink>
-              <Link
-                to="/contact"
-                className="btn btn-primary w-full text-center"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Get a Quote
               </Link>
-              <div className="pt-4 border-t border-gray-200">
-                <BusinessSwitcher />
+              <div className="pt-4">
+                <a
+                  href={`https://wa.me/92${businesses.hashim.phone.replace(/-/g, '')}?text=Hi! I would like to get a quote for your services.`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-primary-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-primary-700 transition-colors inline-block"
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  Get Quote
+                </a>
               </div>
-            </div>
+            </nav>
           </div>
-        </motion.div>
+        </div>
       )}
     </header>
   );

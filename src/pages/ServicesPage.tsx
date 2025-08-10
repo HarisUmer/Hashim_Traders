@@ -2,10 +2,8 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Battery, Sun, Zap, Settings, Users, Shield, Wrench, Car } from 'lucide-react';
-import { useBusiness } from '../context/BusinessContext';
-import { businesses } from '../data/businesses';
 import hashimServices from '../data/hashim-services.json';
-import hybridServices from '../data/hybrid-services.json';
+import { businesses } from '../data/businesses';
 
 interface ServiceItem {
   id: number;
@@ -16,10 +14,6 @@ interface ServiceItem {
 }
 
 const ServicesPage: React.FC = () => {
-  const { activeBusiness, isHashimTraders, isHybridCare } = useBusiness();
-  const business = businesses[activeBusiness];
-  const servicesData: ServiceItem[] = isHashimTraders ? hashimServices : hybridServices;
-
   // Map icon names to Lucide React components
   const getIcon = (iconName: string) => {
     switch (iconName) {
@@ -51,16 +45,11 @@ const ServicesPage: React.FC = () => {
       <div className="container mx-auto py-16 px-4">
         <div className="section-title">
           <h2>Our Services</h2>
-          <p>
-            {isHashimTraders 
-              ? 'We provide comprehensive power backup solutions with expert installation and maintenance services'
-              : 'We offer dependable hybrid battery solutions with expert installation and diagnostic services'
-            }
-          </p>
+          <p>We provide comprehensive power backup solutions with expert installation and maintenance services</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
-          {servicesData.map((service) => (
+          {hashimServices.map((service) => (
             <motion.div
               key={service.id}
               initial={{ opacity: 0, y: 20 }}
@@ -90,14 +79,16 @@ const ServicesPage: React.FC = () => {
         <div className="mt-16 text-center">
           <h3 className="text-2xl font-bold mb-4">Ready to Get Started?</h3>
           <p className="text-gray-600 mb-8">
-            {isHashimTraders 
-              ? 'Contact us today for expert power backup solutions and services'
-              : 'Contact us today for dependable hybrid battery solutions and expert installation'
-            }
+            Contact us today for expert power backup solutions and services
           </p>
-          <Link to={`/${activeBusiness}/contact`} className="btn btn-primary">
+          <a
+            href={`https://wa.me/92${businesses.hashim.phone.replace(/-/g, '')}?text=Hi! I would like to get a quote for your services.`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-primary"
+          >
             Get a Quote
-          </Link>
+          </a>
         </div>
       </div>
     </div>
